@@ -128,6 +128,21 @@
     .shots img, .shots a { border-radius: 18px; }
   }
   @media (prefers-reduced-motion: reduce) { .download, .more summary::after { transition: none; } }
+
+  /* A screenshot enlarged over the page. */
+  .shots a, .wide a { cursor: zoom-in; }
+  .viewer { border: 0; margin: 0; padding: 12px; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+            background: rgba(10, 10, 11, .96); color: var(--text); cursor: zoom-out; }
+  .viewer::backdrop { background: rgba(10, 10, 11, .96); }
+  .viewer[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .viewer img { display: block; min-height: 0; max-width: 100%; max-height: calc(100% - 64px); width: auto; height: auto;
+                border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+  .viewer p { margin: 12px 56px 0; font-size: 14px; color: var(--text-2); text-align: center; }
+  .viewer button { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; padding: 0;
+                   border-radius: 22px; border: 1px solid var(--border-strong); background: var(--elevated); color: var(--text);
+                   font: 500 24px/1 "Geist", system-ui, sans-serif; cursor: pointer; }
+  .viewer button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  html:has(.viewer[open]) { overflow: hidden; }
 </style>
 </head>
 <body>
@@ -364,6 +379,36 @@
         })
         .catch(function () { });
     }
+  })();
+</script>
+<dialog class="viewer" id="viewer" aria-label="Screenshot">
+  <button type="button" aria-label="Close">&times;</button>
+  <img alt="">
+  <p></p>
+</dialog>
+<script>
+  // Screenshots enlarge on the page: tap one to open it, tap anywhere (or Close, or Escape) to go back.
+  // Without <dialog> the links simply open the image, as they did before.
+  (function () {
+    var viewer = document.getElementById('viewer');
+    if (!viewer || typeof viewer.showModal !== 'function') return;
+    var picture = viewer.querySelector('img');
+    var note = viewer.querySelector('p');
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest ? e.target.closest('a[href$=".webp"]') : null;
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var address = link.getAttribute('href');
+      var thumb = link.querySelector('img') || document.querySelector('img[src="' + address + '"]');
+      var figure = thumb && thumb.closest('figure');
+      var caption = figure && figure.querySelector('figcaption');
+      picture.src = address;
+      picture.alt = thumb ? thumb.alt : '';
+      note.textContent = (caption ? caption.textContent + ' \u00b7 ' : '') + 'Tap anywhere to close';
+      viewer.showModal();
+    });
+    viewer.addEventListener('click', function () { viewer.close(); });
+    viewer.addEventListener('close', function () { picture.removeAttribute('src'); });
   })();
 </script>
 </body>
