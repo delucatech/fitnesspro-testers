@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A0A0B">
 <meta name="color-scheme" content="dark">
-<title>FitnessPro test build 1.14</title>
+<title>FitnessPro test build 1.15</title>
 <script>
   // One page for both phones: decide which build to show before anything is drawn.
   // "both" (a computer, or no script) shows the iPhone and the Android download together.
@@ -150,7 +150,7 @@
   <div class="brand"><span class="brand-mark" aria-hidden="true">F</span><span class="brand-name">FitnessPro</span></div>
 
   <p class="overline">Test build</p>
-  <h1>FitnessPro <span class="num">1.14</span></h1>
+  <h1>FitnessPro <span class="num">1.15</span></h1>
 
   <div class="os-switch" role="group" aria-label="Which phone you have">
     <button type="button" data-set-os="ios" aria-pressed="false">iPhone</button>
@@ -163,50 +163,53 @@
     <p class="overline">iPhone and iPad</p>
     <p class="lead">Open this page in <strong>Safari</strong> and tap Install. It installs over the build you have and keeps your data.</p>
     <a class="download" href="itms-services://?action=download-manifest&amp;url=https://delucatech.github.io/fitnesspro-testers/ios/manifest.plist">Install on this iPhone</a>
-    <p class="meta">Build <span class="mono" data-ios="build">20261215-1007</span> &middot; about <span class="mono"><span data-ios="sizeMb">37</span> MB</span> &middot; iOS 15 or newer</p>
+    <p class="meta">Build <span class="mono" data-ios="build">20261219-1702</span> &middot; about <span class="mono"><span data-ios="sizeMb">37</span> MB</span> &middot; iOS 15 or newer</p>
   </section>
 
   <!-- Android -->
   <section class="get os-android" aria-label="Android download">
     <p class="overline">Android</p>
     <p class="lead">Download it, open the file and tap <strong>Update</strong>. It installs over the build you have and keeps your data.</p>
-    <a class="download" href="https://github.com/delucatech/fitnesspro-testers/releases/download/v1.14/FitnessPro-1.14.apk">Download FitnessPro-1.14.apk</a>
-    <p class="meta">Build <span class="mono">20261215-0955</span> &middot; about <span class="mono">73 MB</span> &middot; Android 6 or newer</p>
+    <a class="download" href="https://github.com/delucatech/fitnesspro-testers/releases/download/v1.15/FitnessPro-1.15.apk">Download FitnessPro-1.15.apk</a>
+    <p class="meta">Build <span class="mono">20261219-1633</span> &middot; about <span class="mono">74 MB</span> &middot; Android 6 or newer</p>
   </section>
 
   <h2>What's new</h2>
   <ul class="rows">
-    <li><span class="where">When the app opens &middot; new</span><strong>Set up your profile first</strong> Everyone has a profile now, so friends can find you: your first and last name and your phone number. After the update the app opens on that page and goes on as soon as it is saved. It needs an internet connection. <a class="see" href="img/profile-setup-114.webp">See the page</a></li>
-    <li><span class="where">If you already have a profile &middot; new</span><strong>Add your phone number</strong> A profile made in an earlier build gets one more question: your number. <span class="os-android">Android lists the numbers of your SIM to tap.</span><span class="os-both"> </span><span class="os-ios">On iPhone, tap the box and the keyboard offers your number.</span> Or type it. Only a scrambled form is sent, never the number itself. <a class="see" href="img/profile-number-114.webp">See the page</a></li>
-    <li><span class="where">More &rarr; Privacy settings &middot; new</span><strong>Privacy in one place</strong> Sharing and privacy decides what friends and coaches see. Who can find me has two switches: by name and by number. Everything you log stays private until you switch it on. <a class="see" href="img/privacy-settings-114.webp">See the rows</a></li>
-    <li><span class="where">Health &rarr; Food &rarr; Recipes &rarr; a recipe &middot; new</span><strong>The Nutrition Facts label</strong> View the Nutrition Facts label, under a recipe's numbers, opens one serving the way a package prints it. <a class="see" href="img/nutrition-label-114.webp">See the label</a></li>
+    <li><span class="where">Your phone &middot; new</span><strong>Notifications from friends</strong> The phone tells you when someone asks to be friends, accepts your request, sends you a recipe or a note, suggests a change to your recipe, or starts sharing with you. Allow notifications when the app asks. A tap opens the inbox. The switch is under More &rarr; Notifications.</li>
+    <li><span class="where">Health &rarr; Food &rarr; Recipes &rarr; Community recipes &middot; new</span><strong>Community recipes</strong> Everyone's public recipes in one list, with a search. Recipes friends sent you are on top, under Shared with you. Save one to your recipes, customize it or add it to your food log. <a class="see" href="img/community-recipes-115.webp">See the list</a></li>
+    <li><span class="where">A recipe &middot; new</span><strong>Private or Public on every recipe</strong> Each recipe has its own choice under Who can see it. Sharing my recipes, on the Recipes page, changes all of them at once and sets what a new recipe starts as. Everything is private until you change it. <a class="see" href="img/recipe-public-115.webp">See the choice</a></li>
+    <li><span class="where">Recipes &rarr; Favorites &middot; new</span><strong>Favorites in folders</strong> Tap the heart on any recipe, yours or someone else's. Make folders of your own, like Dinners or Desserts, and move favorites between them. <a class="see" href="img/favorite-folders-115.webp">See the folders</a></li>
+    <li><span class="where">During a workout &middot; new</span><strong>Count rounds as you go</strong> A round button sits beside Pause: tap it when a round is done, and Undo takes one back. A block can also be Intervals now, with its own work and rest timer. <a class="see" href="img/round-button-115.webp">See the button</a></li>
+    <li><span class="where">Home &rarr; the heart icon &middot; new</span><strong>More than one sensor</strong> Add another sensor keeps several heart rate sensors and switches between them with one tap. A Garmin watch that can broadcast heart rate over Bluetooth connects without a Polar strap once the broadcast is on; My watch is not in the list says where that setting is and which watches have it.</li>
+    <li><span class="where">Peptide tracker &middot; changed</span><strong>Retatrutide rises quicker</strong> The estimated level now peaks about 36 hours after a dose, so its curve looks different from the last build.</li>
   </ul>
 
   <div class="group"><span class="swipe" aria-hidden="true">Swipe &rarr;</span></div>
-  <div class="shots" tabindex="0" role="group" aria-label="New screens in 1.14">
+  <div class="shots" tabindex="0" role="group" aria-label="New screens in 1.15">
     <figure>
-      <a href="img/profile-setup-114.webp"><img src="img/profile-setup-114.webp" width="600" height="1149" alt="Set up your profile: a line saying the profile is needed to go on, a photo circle with the initials AL, Choose a photo, boxes for First name (Ana), Last name (Lopez), About you and Phone number, the switch Friends can find me by my number, and the button Create my profile. There is no back arrow."></a>
-      <figcaption>Set up your profile</figcaption>
+      <a href="img/community-recipes-115.webp"><img src="img/community-recipes-115.webp" width="600" height="1149" alt="Community recipes: a search box and Paste a link. Under Shared with you, Apple crumble and Grandma's secret lasagna from Ben Baker, each with a heart and Take off this list. Under Everyone's recipes, Brownies by Cam Baker with its heart filled in, then Pumpkin soup and Chicken tikka, each with calories and macros per serving."></a>
+      <figcaption>Community recipes</figcaption>
     </figure>
     <figure>
-      <a href="img/profile-number-114.webp"><img src="img/profile-number-114.webp" width="600" height="1149" loading="lazy" alt="Add your phone number: One more thing before you go on, your phone number, so friends who have it can find you. The name Ana Lopez is filled in, the Phone number box is empty, and the button says Save."></a>
-      <figcaption>Add your phone number</figcaption>
+      <a href="img/recipe-public-115.webp"><img src="img/recipe-public-115.webp" width="600" height="1149" loading="lazy" alt="The recipe Brownies with the button Add to favorites. Under Who can see it, Private and Public, with Public picked: Everyone can find it in Community recipes. Below it, Send to a friend, or share by link, then the Nutrition Facts and Add to food log."></a>
+      <figcaption>Private or Public</figcaption>
     </figure>
     <figure>
-      <a href="img/privacy-settings-114.webp"><img src="img/privacy-settings-114.webp" width="600" height="1149" loading="lazy" alt="The More tab: under Account, Public profile shows Ana Lopez. Under Privacy settings, Sharing and privacy says Private and Who can find me says People can find you. Appearance follows, set to Dark."></a>
-      <figcaption>Privacy settings</figcaption>
+      <a href="img/favorite-folders-115.webp"><img src="img/favorite-folders-115.webp" width="600" height="1149" loading="lazy" alt="Favorites: the folders All (5), desserts (1), Dinners (1), No folder (3) and New folder. Five recipes follow, each showing its folder and a Move button: Test toast in Dinners, Chicken tikka, Grandma's secret lasagna, Falafel wrap, and Brownies in desserts."></a>
+      <figcaption>Favorites in folders</figcaption>
     </figure>
     <figure>
-      <a href="img/nutrition-label-114.webp"><img src="img/nutrition-label-114.webp" width="600" height="1149" loading="lazy" alt="Nutrition facts for Chicken and rice bowl, printed black on white like a package label: 4 servings per recipe, 441 calories, then fat, cholesterol, sodium, carbohydrate and protein with their percent of the daily value."></a>
-      <figcaption>The Nutrition Facts label</figcaption>
+      <a href="img/round-button-115.webp"><img src="img/round-button-115.webp" width="600" height="1149" loading="lazy" alt="A workout recording at 128 beats a minute. A card says Round 3, 0:06, last round 0:07, with Undo. At the bottom, Pause, a round button showing 2 with Rounds under it, and Hold to finish."></a>
+      <figcaption>The round button</figcaption>
     </figure>
   </div>
 
   <h2>What to try</h2>
   <ol class="steps">
-    <li><strong>Update and set up your profile.</strong> Did your phone offer its own number, or did you have to type it? Did the app go on once you tapped the button?</li>
-    <li><strong>Find each other by number.</strong> Have a friend update too, then open Friends and search for their number. Did the right person come up?</li>
-    <li><strong>Check your privacy.</strong> Open More &rarr; Privacy settings. Is it clear what friends see and who can find you? Then share workouts with one friend and look on their phone.</li>
+    <li><strong>Get a notification.</strong> Update, open the app once and allow notifications. Then close it and have a friend send you a request, a note or a recipe. Did the phone tell you? Did the tap open the inbox?</li>
+    <li><strong>Share a recipe with everyone.</strong> Make one of your recipes Public and have a friend look for it in Community recipes. Then make it Private again.</li>
+    <li><strong>Sort your favorites.</strong> Tap the heart on a few recipes, make a folder and move them into it.</li>
   </ol>
   <p>Send anything that looks wrong with a screenshot and your phone model. The bottom of the More tab shows which build you have.</p>
 
@@ -218,7 +221,7 @@
           <li><strong>Tap Install</strong>, then <strong>Install</strong> again when the iPhone asks.</li>
           <li><strong>Go to the Home Screen.</strong> The FitnessPro icon fills in while it downloads, about a minute on Wi-Fi.</li>
           <li><strong>Open FitnessPro.</strong> There is nothing to trust or switch on in Settings.</li>
-          <li><strong>Check the build.</strong> Open the More tab and scroll to the bottom. It should say <span class="mono">build <span data-ios="build">20261215-1007</span></span>.</li>
+          <li><strong>Check the build.</strong> Open the More tab and scroll to the bottom. It should say <span class="mono">build <span data-ios="build">20261219-1702</span></span>.</li>
         </ol>
       </div>
     </details>
@@ -235,7 +238,7 @@
         <ol class="steps">
           <li>If a workout is still recording in the old build, finish and save it first.</li>
           <li>Tap the download button <strong>on your phone</strong>, in Chrome. If Chrome warns about the file type, tap <strong>Download anyway</strong>.</li>
-          <li>Tap the download notification, or open <strong>Files</strong> and tap <code>FitnessPro-1.14.apk</code> in Downloads.</li>
+          <li>Tap the download notification, or open <strong>Files</strong> and tap <code>FitnessPro-1.15.apk</code> in Downloads.</li>
           <li>If Android says it cannot install unknown apps from Chrome or Files, tap <strong>Settings</strong>, switch on <strong>Allow from this source</strong>, then press Back.</li>
           <li>Tap <strong>Update</strong>, or <strong>Install</strong> on a phone that never had the app.</li>
           <li>If Play Protect says "Unknown app", tap <strong>More details</strong>, then <strong>Install anyway</strong>.</li>
@@ -258,6 +261,8 @@
       <summary>Good to know</summary>
       <div class="body">
         <ul class="rows">
+          <li><strong>Notifications</strong> A notification names the friend and says what happened, with a recipe's name. It never carries the text of a note or anything someone logged. It needs internet<span class="os-android"> and Google Play services</span>, and it reaches a phone only after the app was opened once in this build. Switching it off under More &rarr; Notifications takes this phone off the list; the inbox works the same either way.</li>
+          <li><strong>Public recipes</strong> A public recipe shows your profile name, the recipe, its versions and its cover photo to everyone who uses the app. Nothing from your food log or your health profile goes with it. Favorites and their folders stay on your phone.</li>
           <li><strong>Your profile</strong> Friends see your name, your photo and the line about you. Your phone number is never shown to anyone and is sent scrambled; it is not checked with a text message yet. Setting it up needs internet; after that the app works without a connection as before. Delete my profile takes it off the service, and the app then asks for a new one.</li>
           <li><strong>Dose reminders</strong> Allow notifications when the phone asks. A dose set to log for you is logged the next time you open the app. <span class="os-android">On Android a reminder can arrive a few minutes late, and after restarting the phone the reminders come back once you open the app.</span> Courses you added before this build stay as they were until you edit them.</li>
           <li><strong>Doses</strong> The app records what you take. It never suggests a dose; the only amounts it offers are the strengths printed on a GLP-1 pen.</li>
@@ -284,6 +289,8 @@
     <details>
       <summary>Earlier releases</summary>
       <div class="body">
+        <h3>1.14</h3>
+        <p>A profile everyone sets up first: your name and phone number, so friends can find you. Privacy settings on More. The Nutrition Facts label on a recipe.</p>
         <h3>1.13</h3>
         <p>Share your progress with a coach or friends, kind by kind. Friends, an inbox, and finding friends by phone number. Recipes with Nutrition Facts. Count rounds, plan workouts on the Calendar, and see the workout you did there. Log sets and a score. Post a workout to the gym TV. Build a whole meal, also from one photo. More sleep detail from your watch.</p>
         <h3>1.12</h3>
