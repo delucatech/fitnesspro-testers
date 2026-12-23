@@ -72,6 +72,22 @@
   .download:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
   .meta { font-size: 13px; text-align: center; margin: 0; }
 
+  /* A first install on Android: one closed row under the download, a walkthrough when opened */
+  .first { margin: 16px 0 0; border: 1px solid var(--border-strong); border-radius: 16px; background: var(--surface); overflow: hidden; scroll-margin-top: 12px; }
+  html[data-os="both"] .first { background: var(--bg); }
+  .first summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 12px 16px; cursor: pointer; list-style: none; }
+  .first summary::-webkit-details-marker { display: none; }
+  .first summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform 180ms ease-out; }
+  .first[open] summary::after { transform: rotate(225deg); }
+  .first summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .first .t { display: block; color: var(--accent); font-weight: 600; }
+  .first .s { display: block; font-size: 13px; color: var(--text-2); }
+  .first .body { padding: 0 16px 16px; font-size: 15px; }
+  .first .body > :last-child { margin-bottom: 0; }
+  .first .steps { margin: 0 0 12px; padding: 0; background: none; border: 0; border-radius: 0; }
+  .first .steps > li:first-child { padding-top: 6px; }
+  .first .steps > li:first-child::before { top: 4px; }
+
   /* Rows inside a card, like the app's stat rows: hairline between items */
   .rows { list-style: none; margin: 16px 0; padding: 2px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
   .rows > li { padding: 14px 0; border-top: 1px solid var(--border); }
@@ -127,7 +143,7 @@
     .shots figure { max-width: none; }
     .shots img, .shots a { border-radius: 18px; }
   }
-  @media (prefers-reduced-motion: reduce) { .download, .more summary::after { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .download, .more summary::after, .first summary::after { transition: none; } }
 
   /* A screenshot enlarged over the page. */
   .shots a, .wide a { cursor: zoom-in; }
@@ -169,9 +185,24 @@
   <!-- Android -->
   <section class="get os-android" aria-label="Android download">
     <p class="overline">Android</p>
-    <p class="lead">Download it, open the file and tap <strong>Update</strong>. It installs over the build you have and keeps your data.</p>
+    <p class="lead"><strong>Have the app already?</strong> Download it, open the file and tap <strong>Update</strong>. Your data stays. <strong>First time?</strong> The steps are under the button.</p>
     <a class="download" href="https://github.com/delucatech/fitnesspro-testers/releases/download/v1.17/FitnessPro-1.17.apk">Download FitnessPro-1.17.apk</a>
     <p class="meta">Build <span class="mono">20261223-1152</span> &middot; about <span class="mono">75 MB</span> &middot; Android 6 or newer</p>
+    <details class="first" id="first-time">
+      <summary><span><span class="t">New here? Install it step by step</span><span class="s">First time on Android: six short steps, about two minutes</span></span></summary>
+      <div class="body">
+        <ol class="steps">
+          <li><strong>Open this page on your Android phone, in Chrome.</strong> Reading it on a computer? Send yourself the link and open it on the phone. You need Android 6 or newer and about 250 MB of free space.</li>
+          <li><strong>Tap the Download button above.</strong> If Chrome warns that the file might be harmful, tap <strong>Download anyway</strong>. Test builds do not come from the Play Store, so Android asks before each step.</li>
+          <li><strong>Open the file.</strong> Tap <strong>Open</strong> on Chrome's download notice. Missed it? Open the <strong>Files</strong> app, go to <strong>Downloads</strong> and tap the FitnessPro file (its name ends in .apk).</li>
+          <li><strong>Allow the install, one time.</strong> Android says the phone is not allowed to install unknown apps from this source. Tap <strong>Settings</strong>, switch on <strong>Allow from this source</strong>, then press <strong>Back</strong>.</li>
+          <li><strong>Tap Install.</strong> If Play Protect says "Unknown app", tap <strong>More details</strong>, then <strong>Install anyway</strong>.</li>
+          <li><strong>Open FitnessPro and set it up.</strong> Go through the welcome screens, then create your profile: your name and phone number. That step needs internet. Allow notifications when the phone asks.</li>
+        </ol>
+        <p><strong>Did it work?</strong> The bottom of the More tab shows the build. It should match the build under the Download button.</p>
+        <p><strong>Stuck?</strong> Send a screenshot of the screen where it stopped, with your phone model. The words on your phone can differ a little from these.</p>
+      </div>
+    </details>
   </section>
 
   <h2>What's new</h2>
@@ -214,7 +245,7 @@
   <p>Send anything that looks wrong with a screenshot and your phone model. The bottom of the More tab shows which build you have.</p>
 
   <div class="more">
-    <details class="os-ios">
+    <details class="os-ios" id="ios-install">
       <summary>How to install on iPhone</summary>
       <div class="body">
         <ol class="steps">
@@ -233,14 +264,14 @@
       </div>
     </details>
     <details class="os-android">
-      <summary>How to install on Android</summary>
+      <summary>How to update on Android</summary>
       <div class="body">
         <ol class="steps">
           <li>If a workout is still recording in the old build, finish and save it first.</li>
           <li>Tap the download button <strong>on your phone</strong>, in Chrome. If Chrome warns about the file type, tap <strong>Download anyway</strong>.</li>
           <li>Tap the download notification, or open <strong>Files</strong> and tap <code>FitnessPro-1.17.apk</code> in Downloads.</li>
           <li>If Android says it cannot install unknown apps from Chrome or Files, tap <strong>Settings</strong>, switch on <strong>Allow from this source</strong>, then press Back.</li>
-          <li>Tap <strong>Update</strong>, or <strong>Install</strong> on a phone that never had the app.</li>
+          <li>Tap <strong>Update</strong>.</li>
           <li>If Play Protect says "Unknown app", tap <strong>More details</strong>, then <strong>Install anyway</strong>.</li>
         </ol>
         <p style="margin-top:12px"><strong>Do not uninstall first.</strong> Updating keeps your profile, workouts and foods. Uninstalling deletes them.</p>
@@ -345,6 +376,21 @@
     for (var i = 0; i < buttons.length; i++)
       buttons[i].addEventListener('click', function () { show(this.getAttribute('data-set-os')); });
     show(detected);
+
+    // A link that ends in #first-time is for someone new: it shows the Android side with the first-install steps
+    // open. On an iPhone it opens the iPhone install steps instead.
+    function openFirst() {
+      if (location.hash !== '#first-time') return;
+      if (detected !== 'ios') show('android');
+      var box = document.getElementById(detected === 'ios' ? 'ios-install' : 'first-time');
+      if (!box) return;
+      box.open = true;
+      // Start at the download itself: the steps name "the Download button above".
+      var top = detected !== 'ios' && box.closest ? box.closest('.get') || box : box;
+      if (top.scrollIntoView) top.scrollIntoView();
+    }
+    openFirst();
+    window.addEventListener('hashchange', openFirst);
 
     // iPhone builds come out more often than this page changes: the publish script writes ios/build.json,
     // and the build stamp and size shown here follow it.
