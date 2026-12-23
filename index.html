@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0A0A0B">
 <meta name="color-scheme" content="dark">
-<title>FitnessPro test build 1.16</title>
+<title>FitnessPro test build 1.17</title>
 <script>
   // One page for both phones: decide which build to show before anything is drawn.
   // "both" (a computer, or no script) shows the iPhone and the Android download together.
@@ -150,7 +150,7 @@
   <div class="brand"><span class="brand-mark" aria-hidden="true">F</span><span class="brand-name">FitnessPro</span></div>
 
   <p class="overline">Test build</p>
-  <h1>FitnessPro <span class="num">1.16</span></h1>
+  <h1>FitnessPro <span class="num">1.17</span></h1>
 
   <div class="os-switch" role="group" aria-label="Which phone you have">
     <button type="button" data-set-os="ios" aria-pressed="false">iPhone</button>
@@ -170,12 +170,13 @@
   <section class="get os-android" aria-label="Android download">
     <p class="overline">Android</p>
     <p class="lead">Download it, open the file and tap <strong>Update</strong>. It installs over the build you have and keeps your data.</p>
-    <a class="download" href="https://github.com/delucatech/fitnesspro-testers/releases/download/v1.16/FitnessPro-1.16.apk">Download FitnessPro-1.16.apk</a>
-    <p class="meta">Build <span class="mono">20261223-0908</span> &middot; about <span class="mono">75 MB</span> &middot; Android 6 or newer</p>
+    <a class="download" href="https://github.com/delucatech/fitnesspro-testers/releases/download/v1.17/FitnessPro-1.17.apk">Download FitnessPro-1.17.apk</a>
+    <p class="meta">Build <span class="mono">20261223-1152</span> &middot; about <span class="mono">75 MB</span> &middot; Android 6 or newer</p>
   </section>
 
   <h2>What's new</h2>
   <ul class="rows">
+    <li><span class="where">Home &rarr; heart icon &middot; just added</span><strong>A Garmin that cannot reach a phone says so</strong> Older Garmin watches, the f&#275;nix 5 among them, send their heart rate over ANT+ only, which no phone can receive. The sensor list now says that before you tap the watch, and so does the message when it does not connect, instead of asking you to switch the broadcast on. The watch's steps, sleep and workouts still come in through <span class="os-ios">Apple Health</span><span class="os-both"> or </span><span class="os-android">Health Connect</span>.</li>
     <li><span class="where">A recipe &middot; new</span><strong>Ingredients look like what they are</strong> Every ingredient has a picture: water is blue, milk white, olive oil golden. The measure is drawn as the tool you use, filled to the amount: a measuring cup at the half-cup line, the right spoon of the set, a kitchen scale, three eggs for 3 eggs. <a class="see" href="img/ingredient-pictures-116.webp">See the list</a></li>
     <li><span class="where">A recipe &rarr; any ingredient &middot; new</span><strong>Scan the package for any ingredient</strong> Every ingredient has Scan barcode and Edit, also right after a pasted recipe was read. A scan puts the product's own name and label numbers on that line, and the recipe's nutrition follows. <a class="see" href="img/scan-ingredient-116.webp">See a scanned line</a></li>
     <li><span class="where">A recipe &rarr; an ingredient &rarr; Picture &middot; new</span><strong>Pick each ingredient's picture</strong> Show the package's photo from the barcode, the app's stock picture, or a photo of your own. <a class="see" href="img/picture-choice-116.webp">See the choice</a></li>
@@ -237,7 +238,7 @@
         <ol class="steps">
           <li>If a workout is still recording in the old build, finish and save it first.</li>
           <li>Tap the download button <strong>on your phone</strong>, in Chrome. If Chrome warns about the file type, tap <strong>Download anyway</strong>.</li>
-          <li>Tap the download notification, or open <strong>Files</strong> and tap <code>FitnessPro-1.16.apk</code> in Downloads.</li>
+          <li>Tap the download notification, or open <strong>Files</strong> and tap <code>FitnessPro-1.17.apk</code> in Downloads.</li>
           <li>If Android says it cannot install unknown apps from Chrome or Files, tap <strong>Settings</strong>, switch on <strong>Allow from this source</strong>, then press Back.</li>
           <li>Tap <strong>Update</strong>, or <strong>Install</strong> on a phone that never had the app.</li>
           <li>If Play Protect says "Unknown app", tap <strong>More details</strong>, then <strong>Install anyway</strong>.</li>
@@ -260,6 +261,7 @@
       <summary>Good to know</summary>
       <div class="body">
         <ul class="rows">
+          <li><strong>Garmin watches and live heart rate</strong> A watch can be the workout sensor only if it broadcasts heart rate over Bluetooth: the f&#275;nix 6 and newer, Forerunner 245, 255, 265, 945, 955 and 965, Venu 2 and newer, v&iacute;voactive 5 and 6, among others (<a href="https://support.garmin.com/en-US/?faq=Zj1947s6pqAHzBCAhLhrC9">Garmin's list</a>). Switch on Broadcast Heart Rate in the watch, then scan. An older watch, such as the f&#275;nix 5, has the same setting but sends over ANT+ only, so it cannot connect. Either way, turn on <span class="os-ios">Apple Health</span><span class="os-both"> or </span><span class="os-android">Health Connect</span> in Garmin Connect and connect it under More: steps, sleep and the workouts you record on the watch come in from there. For live heart rate with an older watch, wear a Bluetooth strap or arm band.</li>
           <li><strong>A scan on an ingredient</strong> The product's name replaces the ingredient's. The amount stays when the package measures it that way; otherwise the weight the recipe had stays, or the app asks how much. On a saved recipe a scan is kept as a new version, so the one before is still under Versions and variations. Product details come from Open Food Facts and need internet.</li>
           <li><strong>Ingredient pictures and Sent by you</strong> A photo you take of an ingredient stays on your phone: a friend sees the package's photo or the stock picture. Sent by you is kept on this phone and starts empty, so recipes sent from an older build are not in it.</li>
           <li><strong>Notifications</strong> A notification names the friend and says what happened, with a recipe's name. It never carries the text of a note or anything someone logged. It needs internet<span class="os-android"> and Google Play services</span>, and it reaches a phone only after the app was opened once in this build. Switching it off under More &rarr; Notifications takes this phone off the list; the inbox works the same either way.</li>
