@@ -12,7 +12,7 @@
 					<key>kind</key>
 					<string>software-package</string>
 					<key>url</key>
-					<string>https://github.com/delucatech/fitnesspro-testers/releases/download/ios-1.17-20261223-1205/FitnessPro-1.17-20261223-1205.ipa</string>
+					<string>https://github.com/delucatech/fitnesspro-testers/releases/download/ios-1.18-20261224-1320/FitnessPro-1.18-20261224-1320.ipa</string>
 				</dict>
 			</array>
 			<key>metadata</key>
@@ -20,7 +20,7 @@
 				<key>bundle-identifier</key>
 				<string>com.delucatech.fitnesspro</string>
 				<key>bundle-version</key>
-				<string>1.17</string>
+				<string>1.18</string>
 				<key>kind</key>
 				<string>software</string>
 				<key>title</key>
